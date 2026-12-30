@@ -45,7 +45,8 @@ iniziare scegli la difficoltà e quante parole nascondere.
 
 ## Aggiungere video alla lista
 
-Metti un link per riga in `videos.txt`. Le righe che iniziano con `#` sono i titoli dei gruppi, per esempio i livelli.
+Metti un link per riga in `videos.txt`. Le righe che iniziano con `#` sono i titoli dei gruppi, per esempio
+`# A1 Principiante`. I livelli della lista attuale sono una stima, basata su velocità e lessico.
 Servono video con sottotitoli in inglese, vanno bene anche quelli automatici.
 
 ## Se qualcosa non va
