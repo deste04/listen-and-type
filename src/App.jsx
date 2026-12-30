@@ -18,7 +18,7 @@ import { fetchSubtitles, fetchVideos, parseVideoId } from './lib/youtube.js';
 import { LEVELS } from './lib/words.js';
 import { load } from './lib/storage.js';
 
-const APP_TITLE = 'Ascolta e scrivi';
+const APP_TITLE = 'Listen and Type';
 const MAX_CHARS = { dictation: 50, cloze: 90 }; // nel dettato servono frasi più corte
 
 export default function App() {
