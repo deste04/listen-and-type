@@ -72,6 +72,7 @@ export default function App() {
   }
 
   const progress = load().videos;
+  const groups = [...new Set(videos.map((v) => v.group))];
 
   return (
     <div className="app home">
@@ -149,51 +150,53 @@ export default function App() {
       </VStack>
 
       <VStack gap={8} className="library">
-        {videos.length > 0 && (
-          <VStack gap={3} as="section">
-            <Heading level={2}>Scegli un video</Heading>
+        {groups.map((group) => (
+          <VStack key={group} gap={3} as="section">
+            <Heading level={2}>{group || 'Scegli un video'}</Heading>
             <div className="video-grid">
-              {videos.map((v) => {
-                const p = progress[v.id];
-                return (
-                  <ClickableCard
-                    key={v.id}
-                    label={v.title}
-                    padding={0}
-                    isDisabled={loading}
-                    onClick={() => start(v.id)}
-                  >
-                    <img
-                      className="thumb"
-                      src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`}
-                      alt=""
-                      loading="lazy"
-                    />
-                    <VStack gap={1} padding={3}>
-                      <Text weight="semibold" maxLines={2}>
-                        {v.title}
-                      </Text>
-                      <Text type="supporting" color="secondary">
-                        {v.author}
-                        {p?.idx > 0 &&
-                          (p.idx >= p.total ? ', completato' : `, frase ${p.idx + 1} di ${p.total}`)}
-                      </Text>
-                      {p?.idx > 0 && (
-                        <ProgressBar
-                          label="Avanzamento"
-                          isLabelHidden
-                          variant="success"
-                          value={p.idx}
-                          max={p.total}
-                        />
-                      )}
-                    </VStack>
-                  </ClickableCard>
-                );
-              })}
+              {videos
+                .filter((v) => v.group === group)
+                .map((v) => {
+                  const p = progress[v.id];
+                  return (
+                    <ClickableCard
+                      key={v.id}
+                      label={v.title}
+                      padding={0}
+                      isDisabled={loading}
+                      onClick={() => start(v.id)}
+                    >
+                      <img
+                        className="thumb"
+                        src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`}
+                        alt=""
+                        loading="lazy"
+                      />
+                      <VStack gap={1} padding={3}>
+                        <Text weight="semibold" maxLines={2}>
+                          {v.title}
+                        </Text>
+                        <Text type="supporting" color="secondary">
+                          {v.author}
+                          {p?.idx > 0 &&
+                            (p.idx >= p.total ? ', completato' : `, frase ${p.idx + 1} di ${p.total}`)}
+                        </Text>
+                        {p?.idx > 0 && (
+                          <ProgressBar
+                            label="Avanzamento"
+                            isLabelHidden
+                            variant="success"
+                            value={p.idx}
+                            max={p.total}
+                          />
+                        )}
+                      </VStack>
+                    </ClickableCard>
+                  );
+                })}
             </div>
           </VStack>
-        )}
+        ))}
       </VStack>
     </div>
   );

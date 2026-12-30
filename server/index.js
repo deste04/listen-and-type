@@ -122,11 +122,20 @@ async function videoInfo(id) {
   }
 }
 
-// Video consigliati: un link per riga in videos.txt.
+// Video consigliati: un link per riga in videos.txt, le righe con # sono i titoli dei gruppi.
 app.get('/api/videos', async (req, res) => {
   const text = fs.existsSync(videosFile) ? fs.readFileSync(videosFile, 'utf8') : '';
-  const ids = [...new Set(text.split(/\r?\n/).map(extractVideoId).filter(Boolean))];
-  res.json({ videos: await Promise.all(ids.map(videoInfo)) });
+  const groups = new Map(); // id del video -> titolo del gruppo
+  let group = '';
+  for (const line of text.split(/\r?\n/)) {
+    if (line.startsWith('#')) group = line.replace(/^#+\s*/, '').trim();
+    else {
+      const id = extractVideoId(line);
+      if (id && !groups.has(id)) groups.set(id, group);
+    }
+  }
+  const videos = await Promise.all([...groups].map(async ([id, g]) => ({ ...(await videoInfo(id)), group: g })));
+  res.json({ videos });
 });
 
 app.get('/api/transcript', async (req, res) => {

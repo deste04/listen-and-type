@@ -45,7 +45,8 @@ iniziare scegli la difficoltà e quante parole nascondere.
 
 ## Aggiungere video alla lista
 
-Metti un link per riga in `videos.txt`. Servono video con sottotitoli in inglese, vanno bene anche quelli automatici.
+Metti un link per riga in `videos.txt`. Le righe che iniziano con `#` sono i titoli dei gruppi, per esempio i livelli.
+Servono video con sottotitoli in inglese, vanno bene anche quelli automatici.
 
 ## Se qualcosa non va
 
